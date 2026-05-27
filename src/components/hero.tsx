@@ -59,20 +59,20 @@ export function Hero({ activeCategory, onCategoryChange }: HeroProps) {
   );
 
   return (
-    <section className="mb-12 flex flex-col gap-6 lg:flex-row lg:gap-8">
+    <section className="mb-6 md:mb-12 flex flex-col gap-4 lg:flex-row lg:gap-8">
       <div className="flex w-full lg:w-1/2 flex-col justify-center">
-        <nav className="mb-4 flex items-center gap-2 text-sm text-gray-500">
+        <nav className="mb-2 flex items-center gap-1.5 text-xs md:text-sm text-gray-500">
           <Link className="flex items-center gap-1 transition-colors hover:text-forest" href="/">
-            <Home className="h-3.5 w-3.5" />
+            <Home className="h-3 w-3 md:h-3.5 md:w-3.5" />
             Home
           </Link>
           <span>/</span>
           <span className="font-medium text-leaf">Available Pets & Products</span>
         </nav>
-        <h1 className="mb-4 text-4xl font-bold leading-tight tracking-tight text-forest md:text-5xl">
+        <h1 className="mb-2 text-[20px] xs:text-[22px] sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-forest whitespace-nowrap">
           Available Pets & Products
         </h1>
-        <p className="mb-6 lg:mb-8 max-w-xl text-gray-600">
+        <p className="mb-4 md:mb-6 lg:mb-8 max-w-xl text-xs md:text-base text-gray-600">
           Explore our wide range of exotic pets, premium pet food, accessories and supplies.
         </p>
 
