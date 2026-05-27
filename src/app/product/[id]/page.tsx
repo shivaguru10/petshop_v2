@@ -33,9 +33,8 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
 
-  const relatedProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+  const sameCategoryProducts = products.filter((p) => p.category === product.category && p.id !== product.id);
+  const relatedProducts = [...sameCategoryProducts, ...products.filter((p) => p.category !== product.category && p.id !== product.id)].slice(0, 8);
 
   return (
     <>

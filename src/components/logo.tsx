@@ -2,11 +2,12 @@
 
 import React from "react";
 
-export function AnimatedLogo({ size = 48 }: { size?: number }) {
+export function AnimatedLogo({ size, className }: { size?: number; className?: string }) {
+  const sizeStyle = size ? { width: size, height: size } : {};
   return (
     <div
-      className="relative flex items-center justify-center rounded-full bg-gradient-to-br from-forest to-emerald-950 p-0.5 shadow-md shadow-emerald-950/20 group cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-emerald-900/30"
-      style={{ width: size, height: size }}
+      className={`relative flex items-center justify-center rounded-full bg-gradient-to-br from-forest to-emerald-950 p-0.5 shadow-md shadow-emerald-950/20 group cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-emerald-900/30 ${className || ""}`}
+      style={sizeStyle}
     >
       {/* Halo Pulse Effect */}
       <div className="absolute inset-0 -z-10 rounded-full bg-emerald-500 opacity-20 blur-sm transition-all duration-700 group-hover:scale-125 group-hover:opacity-40 group-hover:blur-md" />

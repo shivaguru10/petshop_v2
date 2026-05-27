@@ -13,10 +13,6 @@ const faqs = [
     answer: "Absolutely! All our puppies and kittens come with their first round of vaccinations completed and are dewormed. We also provide a health record card with every purchase.",
   },
   {
-    question: "Do you offer pet grooming services?",
-    answer: "Yes, we have professional grooming services available. Please call us in advance to book an appointment for your furry friend.",
-  },
-  {
     question: "Can I pre-order a specific exotic pet?",
     answer: "Yes, if you are looking for a specific breed or exotic pet, we can arrange it for you. Please visit our store or contact us via WhatsApp to discuss your requirements.",
   },

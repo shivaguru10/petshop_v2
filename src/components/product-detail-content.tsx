@@ -219,8 +219,16 @@ export function ProductDetailContent({ product, relatedProducts }: ProductDetail
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <div className="mt-10 md:mt-16">
-          <h2 className="mb-4 text-xl font-bold text-gray-900 md:mb-6 md:text-2xl">You May Also Like</h2>
+        <div className="mt-12 md:mt-20 border-t border-gray-100 pt-10 md:pt-16">
+          <div className="mb-6 md:mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+            <div>
+              <span className="bg-leaf/10 text-leaf border border-leaf/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                Recommended
+              </span>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">Customers Also Viewed</h2>
+            </div>
+            <p className="text-xs md:text-sm text-gray-500 font-medium">Selected premium collections tailored to your preference</p>
+          </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
             {relatedProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
