@@ -213,30 +213,32 @@ export function SiteHeader() {
                   <SearchSuggestions onSelect={() => setSearchQuery("")} />
 
                   {showTour && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 rounded-2xl border border-leaf/30 bg-white/95 p-4 shadow-2xl backdrop-blur-md z-50 animate-bounce-subtle">
-                      <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rotate-45 border-l border-t border-leaf/30 bg-white" />
-                      <div className="flex items-start gap-2.5">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest-light text-forest">
-                          <Search className="h-4 w-4 animate-pulse text-leaf" />
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-80 rounded-2xl border border-amber-400/20 bg-gradient-to-br from-forest to-emerald-950 p-4 shadow-2xl backdrop-blur-md z-50 animate-bounce-subtle text-white">
+                      <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rotate-45 border-l border-t border-amber-400/20 bg-forest" />
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-400/10 border border-amber-400/20 text-amber-300">
+                          <Search className="h-4 w-4 animate-pulse" />
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-[10px] font-bold uppercase tracking-wider text-leaf">Tour Guide</h4>
-                            <button onClick={dismissTour} className="text-gray-400 hover:text-gray-600 transition-colors">
+                            <span className="bg-amber-400/10 text-amber-300 border border-amber-400/20 px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">
+                              Smart Search
+                            </span>
+                            <button onClick={dismissTour} className="text-gray-300 hover:text-white transition-colors">
                               <X className="h-3.5 w-3.5" />
                             </button>
                           </div>
-                          <h3 className="text-sm font-semibold text-gray-900 mt-0.5">Looking for something?</h3>
-                          <p className="mt-1 text-xs leading-relaxed text-gray-600">
-                            Type a pet, food brand (e.g. <b>Drools</b>, <b>Ninja</b>), or supplement to get instant suggestions!
+                          <h3 className="text-sm font-bold text-white mt-2 tracking-tight">Discover Premium Pet Supplies</h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-gray-200">
+                            Looking for something specific? Search for exotic breeds, premium foods (such as <b>Drools</b> or <b>Ninja</b>), or advanced wellness supplements instantly.
                           </p>
-                          <div className="mt-3 flex items-center justify-between">
-                            <span className="text-[10px] text-gray-400 font-medium">1 of 1 • Interactive</span>
+                          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                            <span className="text-[10px] text-gray-300 font-medium">Enterprise Assistant</span>
                             <button
                               onClick={dismissTour}
-                              className="rounded-full bg-leaf px-3.5 py-1 text-xs font-semibold text-white transition-all hover:bg-forest hover:scale-105 active:scale-95 shadow-sm"
+                              className="rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 px-4 py-1.5 text-xs font-bold text-emerald-950 transition-all hover:scale-105 active:scale-95 shadow-md shadow-amber-500/10"
                             >
-                              Got it!
+                              Get Started
                             </button>
                           </div>
                         </div>
@@ -294,27 +296,29 @@ export function SiteHeader() {
                   </button>
 
                   {showTour && (
-                    <div className="absolute top-full right-0 mt-3 w-64 rounded-2xl border border-leaf/30 bg-white/95 p-4 shadow-2xl backdrop-blur-md z-50 animate-bounce-subtle-mobile">
-                      <div className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-l border-t border-leaf/30 bg-white" />
+                    <div className="absolute top-full right-0 mt-3 w-64 rounded-2xl border border-amber-400/20 bg-gradient-to-br from-forest to-emerald-950 p-4 shadow-2xl backdrop-blur-md z-50 animate-bounce-subtle-mobile text-white">
+                      <div className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-l border-t border-amber-400/20 bg-forest" />
                       <div className="flex items-start gap-2">
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-[10px] font-bold uppercase tracking-wider text-leaf">Tour Guide</h4>
-                            <button onClick={dismissTour} className="text-gray-400 hover:text-gray-600 transition-colors">
+                            <span className="bg-amber-400/10 text-amber-300 border border-amber-400/20 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">
+                              Smart Search
+                            </span>
+                            <button onClick={dismissTour} className="text-gray-300 hover:text-white transition-colors">
                               <X className="h-3.5 w-3.5" />
                             </button>
                           </div>
-                          <h3 className="text-xs font-semibold text-gray-900 mt-0.5">Quick Search</h3>
-                          <p className="mt-1 text-[11px] leading-relaxed text-gray-600">
-                            Tap here to search for pets, premium food, and health supplements instantly!
+                          <h3 className="text-xs font-bold text-white mt-2 tracking-tight">Catalog Discovery</h3>
+                          <p className="mt-1 text-[11px] leading-relaxed text-gray-200">
+                            Search our elite collections of exotic pets, premium formulas, and supplements in real time.
                           </p>
-                          <div className="mt-2.5 flex items-center justify-between">
-                            <span className="text-[9px] text-gray-400">Step 1 of 1</span>
+                          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
+                            <span className="text-[9px] text-gray-300">1 of 1</span>
                             <button
                               onClick={dismissTour}
-                              className="rounded-full bg-leaf px-3 py-1 text-[10px] font-semibold text-white transition-all hover:bg-forest hover:scale-105 shadow-sm"
+                              className="rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 px-3.5 py-1 text-[10px] font-bold text-emerald-950 transition-all hover:scale-105 shadow-md shadow-amber-500/10"
                             >
-                              Got it!
+                              Explore
                             </button>
                           </div>
                         </div>
