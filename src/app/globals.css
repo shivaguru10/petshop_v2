@@ -44,4 +44,31 @@ button {
   animation: shine 4.5s ease-in-out infinite;
 }
 
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 3s ease-in-out infinite;
+}
+
+@keyframes bounce-subtle-mobile {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle-mobile {
+  animation: bounce-subtle-mobile 3s ease-in-out infinite;
+}
+
+
 
