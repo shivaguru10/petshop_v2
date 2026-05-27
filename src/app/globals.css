@@ -27,3 +27,21 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Custom Premium Animations */
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 250%;
+  }
+  100% {
+    left: 250%;
+  }
+}
+
+.animate-shine {
+  animation: shine 4.5s ease-in-out infinite;
+}
+
+

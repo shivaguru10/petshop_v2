@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { site, navItems, products, type Product } from "@/lib/site-data";
+import { AnimatedLogo } from "@/components/logo";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
@@ -172,19 +173,10 @@ export function SiteHeader() {
             </div>
           ) : (
             <>
-              <Link className="flex items-center gap-3" href="/">
-                <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-leaf">
-                  <Image
-                    alt="Exotic Pets World Pollachi logo"
-                    className="h-full w-full object-cover"
-                    height={96}
-                    priority
-                    src={site.logo}
-                    width={96}
-                  />
-                </span>
+              <Link className="flex items-center gap-3 group" href="/">
+                <AnimatedLogo size={48} />
                 <span className="flex flex-col">
-                  <span className="text-xl font-bold leading-tight text-forest">{site.name}</span>
+                  <span className="text-xl font-bold leading-tight text-forest transition-colors group-hover:text-leaf">{site.name}</span>
                   <span className="text-sm leading-tight text-gray-500">{site.suffix}</span>
                 </span>
               </Link>

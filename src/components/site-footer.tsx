@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YoutubeIcon } from "@/components/icons";
 import { footerColumns, site } from "@/lib/site-data";
+import { AnimatedLogo } from "@/components/logo";
 
 export function SiteFooter() {
   return (
@@ -9,18 +9,10 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-1">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-leaf bg-white">
-                <Image
-                  alt="Exotic Pets World Pollachi logo"
-                  className="h-full w-full object-cover"
-                  height={80}
-                  src={site.footerLogo}
-                  width={80}
-                />
-              </span>
+            <div className="mb-4 flex items-center gap-3 group cursor-pointer">
+              <AnimatedLogo size={40} />
               <span className="flex flex-col">
-                <span className="text-lg font-bold leading-tight">{site.name}</span>
+                <span className="text-lg font-bold leading-tight transition-colors group-hover:text-leaf">{site.name}</span>
                 <span className="text-xs leading-tight text-gray-300">{site.suffix}</span>
               </span>
             </div>
