@@ -153,7 +153,7 @@ export function Gallery() {
   const rowTwoImages = galleryImages.slice(5);
 
   return (
-    <section className="mb-14 overflow-hidden" aria-labelledby="gallery-title">
+    <section className="mb-14 overflow-hidden" id="gallery" aria-labelledby="gallery-title">
       <div className="mb-4">
         <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-leaf">
           Gallery

@@ -17,6 +17,27 @@ import {
 import { site, navItems, products, type Product } from "@/lib/site-data";
 import { AnimatedLogo } from "@/components/logo";
 
+const petsDropdownItems = [
+  { label: "Birds", id: "birds" },
+  { label: "Puppies", id: "puppies" },
+  { label: "Small Pets", id: "small-pets" },
+  { label: "Aquarium", id: "aquarium" },
+];
+
+const productsDropdownItems = [
+  { label: "Pet Food", id: "food" },
+  { label: "Accessories", id: "accessories" },
+  { label: "Supplements", id: "supplements" },
+  { label: "All Items", id: "all" },
+];
+
+const servicesDropdownItems = [
+  { label: "Pet Consultation", href: "https://wa.me/919942919000?text=Hi%20Exotic%20Pets%20World%20Pollachi%2C%20I%20would%20like%20to%20enquire%20about%20Pet%20Consultation." },
+  { label: "Grooming & Spa", href: "https://wa.me/919942919000?text=Hi%20Exotic%20Pets%20World%20Pollachi%2C%20I%20would%20like%20to%20enquire%20about%20Grooming%20%26%20Spa%20Services." },
+  { label: "Pet Care Advice", href: "https://wa.me/919942919000?text=Hi%20Exotic%20Pets%20World%20Pollachi%2C%20I%20would%20like%20to%20enquire%20about%20Pet%20Care%20Advice." },
+  { label: "Tank Maintenance", href: "https://wa.me/919942919000?text=Hi%20Exotic%20Pets%20World%20Pollachi%2C%20I%20would%20like%20to%20enquire%20about%20Aquarium%20Tank%20Maintenance." },
+];
+
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeItemIndex, setActiveItemIndex] = useState(0);
@@ -24,6 +45,16 @@ export function SiteHeader() {
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState<Product[]>([]);
   const [showTour, setShowTour] = useState(false);
+
+  const handleCategorySelect = (categoryId: string) => {
+    const event = new CustomEvent("select-category", { detail: categoryId });
+    window.dispatchEvent(event);
+    
+    const target = document.getElementById("products");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     const isTourDismissed = localStorage.getItem("petshop_search_tour_dismissed");
@@ -189,7 +220,8 @@ export function SiteHeader() {
             </div>
           ) : (
             <>
-              <Link className="flex items-center gap-3 group" href="/">
+              {/* Left: Logo */}
+              <Link className="flex items-center gap-3 group shrink-0" href="/">
                 <AnimatedLogo size={48} />
                 <span className="flex flex-col">
                   <span className="text-xl font-bold leading-tight text-forest transition-colors group-hover:text-leaf">{site.name}</span>
@@ -197,13 +229,106 @@ export function SiteHeader() {
                 </span>
               </Link>
 
-              <div className="flex items-center gap-4 lg:gap-8">
-                 {/* Desktop Search */}
+              {/* Middle: Centered Desktop Navbar */}
+              <nav className="hidden items-center gap-6 text-sm font-semibold text-gray-600 md:flex lg:gap-8 mx-6">
+                {navItems.map((item) => {
+                  if (item === "Pets") {
+                    return (
+                      <div className="group relative py-2 cursor-pointer" key={item}>
+                        <span className="flex items-center gap-1 transition-colors hover:text-leaf text-gray-700">
+                          {item}
+                          <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180 text-gray-400" />
+                        </span>
+                        {/* Dropdown Panel */}
+                        <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-48 opacity-0 translate-y-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto z-50">
+                          <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5">
+                            {petsDropdownItems.map((sub) => (
+                              <button
+                                key={sub.id}
+                                onClick={() => handleCategorySelect(sub.id)}
+                                className="w-full text-left flex items-center rounded-xl px-3.5 py-2 text-sm text-gray-700 hover:bg-forest-light hover:text-forest transition-all font-semibold cursor-pointer"
+                              >
+                                {sub.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (item === "Products") {
+                    return (
+                      <div className="group relative py-2 cursor-pointer" key={item}>
+                        <span className="flex items-center gap-1 transition-colors hover:text-leaf text-gray-700">
+                          {item}
+                          <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180 text-gray-400" />
+                        </span>
+                        {/* Dropdown Panel */}
+                        <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-48 opacity-0 translate-y-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto z-50">
+                          <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5">
+                            {productsDropdownItems.map((sub) => (
+                              <button
+                                key={sub.id}
+                                onClick={() => handleCategorySelect(sub.id)}
+                                className="w-full text-left flex items-center rounded-xl px-3.5 py-2 text-sm text-gray-700 hover:bg-forest-light hover:text-forest transition-all font-semibold cursor-pointer"
+                              >
+                                {sub.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  if (item === "Services") {
+                    return (
+                      <div className="group relative py-2 cursor-pointer" key={item}>
+                        <span className="flex items-center gap-1 transition-colors hover:text-leaf text-gray-700">
+                          {item}
+                          <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180 text-gray-400" />
+                        </span>
+                        {/* Dropdown Panel */}
+                        <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-56 opacity-0 translate-y-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto z-50">
+                          <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-2 flex flex-col gap-0.5">
+                            {servicesDropdownItems.map((sub) => (
+                              <a
+                                key={sub.label}
+                                href={sub.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="w-full text-left flex items-center rounded-xl px-3.5 py-2 text-sm text-gray-700 hover:bg-forest-light hover:text-forest transition-all font-semibold cursor-pointer"
+                              >
+                                {sub.label}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <a
+                      className="transition-colors hover:text-leaf text-gray-700"
+                      href={item === "Home" ? "/" : `#${item.toLowerCase()}`}
+                      key={item}
+                    >
+                      {item}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              {/* Right: Search + WhatsApp CTA + Mobile Hamburger */}
+              <div className="flex items-center gap-4 shrink-0">
+                {/* Desktop Search */}
                 <div className="hidden md:block relative">
                   <div className="relative flex items-center">
                     <Search className="absolute left-3 h-4 w-4 text-gray-400" />
                     <input
-                      className="w-64 rounded-full border border-gray-200 py-2 pl-9 pr-4 text-sm transition-all focus:border-leaf focus:outline-none focus:ring-1 focus:ring-leaf lg:w-80"
+                      className="w-40 rounded-full border border-gray-200 py-2 pl-9 pr-4 text-sm transition-all focus:border-leaf focus:outline-none focus:ring-1 focus:ring-leaf lg:w-56"
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search products..."
                       type="text"
@@ -247,31 +372,9 @@ export function SiteHeader() {
                   )}
                 </div>
 
-                <nav className="hidden items-center gap-6 text-sm font-medium text-gray-700 lg:flex lg:gap-8">
-                  {navItems.map((item) =>
-                    ["Pets", "Products", "Services"].includes(item) ? (
-                      <a
-                        className="flex items-center gap-1 transition-colors hover:text-leaf"
-                        href={`#${item.toLowerCase()}`}
-                        key={item}
-                      >
-                        {item}
-                        <ChevronDown className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <a
-                        className="transition-colors hover:text-leaf first:text-black"
-                        href={item === "Home" ? "/" : `#${item.toLowerCase()}`}
-                        key={item}
-                      >
-                        {item}
-                      </a>
-                    ),
-                  )}
-                </nav>
-
+                {/* WhatsApp CTA */}
                 <a
-                  className="hidden items-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-leaf-hover md:flex"
+                  className="hidden items-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-leaf-hover md:flex active:scale-95 shadow-sm"
                   href={site.whatsappHref}
                   target="_blank"
                   rel="noreferrer"
@@ -281,7 +384,7 @@ export function SiteHeader() {
                   <span className="lg:hidden">Chat</span>
                 </a>
 
-                {/* Mobile Icons */}
+                {/* Mobile Menu Icons */}
                 <div className="flex items-center gap-2 md:hidden relative">
                   <button
                     aria-label="Search"
