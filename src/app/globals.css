@@ -70,5 +70,39 @@ button {
   animation: bounce-subtle-mobile 3s ease-in-out infinite;
 }
 
+@keyframes product-carousel-fade {
+  0%, 18% {
+    opacity: 1;
+  }
+  22%, 100% {
+    opacity: 0;
+  }
+}
 
+.product-carousel-image {
+  animation: product-carousel-fade calc(var(--slide-count) * 2s) linear infinite;
+  animation-delay: calc(var(--slide-index) * 2s);
+  opacity: 0;
+}
 
+.product-carousel-image:first-child {
+  opacity: 1;
+}
+
+@keyframes category-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-category-marquee {
+  animation: category-marquee 18s linear infinite;
+}
+
+.animate-category-marquee:hover,
+.animate-category-marquee:focus-within {
+  animation-play-state: paused;
+}
